@@ -1,7 +1,7 @@
 import { useState, useRef, useEffect, useCallback } from 'react'
 import './App.css'
 
-const API_BASE = '/api'
+const API_BASE = import.meta.env.VITE_API_URL || '/api'
 
 function App() {
   const [user, setUser] = useState(null)
@@ -22,7 +22,10 @@ function App() {
 
   // Check backend health on mount
   useEffect(() => {
-    fetch('/health')
+    const healthUrl = API_BASE.startsWith('http')
+      ? `${API_BASE.replace(/\/api\/?$/, '')}/health`
+      : '/health'
+    fetch(healthUrl)
       .then(res => res.ok && setIsConnected(true))
       .catch(() => setIsConnected(false))
   }, [])

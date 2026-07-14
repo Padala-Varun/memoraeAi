@@ -37,7 +37,7 @@ class Settings(BaseSettings):
     # --- App Settings ---
     APP_ENV: str = "development"
     LOG_LEVEL: str = "INFO"
-    CORS_ORIGINS: str = "http://localhost:5173"
+    CORS_ORIGINS: str = "http://localhost:5173,https://memorae-ai.vercel.app"
 
     # --- Memory Tuning ---
     EMBEDDING_MODEL: str = "mistral-embed"
